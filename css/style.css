@@ -1,0 +1,815 @@
+/* ===== 디자인 변수 ===== */
+:root {
+  --bg: #fff;
+  /* 사이트 전체 공통 배경색(검정) - body 기본 배경에 사용 */
+  --f1: #e10600;
+  /* F1 브랜드 포인트 컬러(빨강) - 버튼/텍스트 강조 등에 사용 */
+  --wec: #0a6cff;
+  /* WEC 브랜드 포인트 컬러(파랑) - WEC 관련 요소 강조에 사용 */
+  --white: #000;
+  /* 공통 흰색 - 기본 글자색 등에 사용 */
+
+  /* 확장 변수(여러 페이지에서 재사용할 색 정의) */
+  --bg1: #0a0a0a;
+  /* 어두운 회색 1 - 섹션 배경 등 약간 다른 톤으로 쓸 때 */
+  --bg2: #222;
+  /* 어두운 회색 2 - 카드/박스 배경 등에 사용 가능 */
+  --card-bg: rgba(255, 255, 255, 0.03);
+  /* 카드용 아주 옅은 흰색 투명 배경(유리 느낌) */
+}
+
+/* ===== 리셋/베이스 ===== */
+* {
+  box-sizing: border-box;
+  /* width/height 계산에 padding, border를 포함시켜서 레이아웃 계산 쉽게 함 */
+  margin: 0;
+  /* 기본 margin 제거(브라우저 기본 여백 초기화) */
+  padding: 0;
+  /* 기본 padding 제거 */
+}
+
+html,
+body {
+  width: 100%;
+  /* 문서 전체 너비를 뷰포트 너비와 같게 설정 (100% = 화면 전체) */
+  height: 100%;
+  /* 문서 전체 높이를 뷰포트 높이와 같게 설정 (100% = 화면 전체) */
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  /* 기본 폰트 우선순위 설정 */
+  color: var(--white);
+  /* 기본 글자색 흰색 */
+  background: var(--bg);
+  /* 전체 배경색을 위에서 정의한 --bg(검정)으로 */
+  overflow-x: hidden;
+  /* 가로로 넘치는 내용은 스크롤바 안 나오게 숨김 (좌우 흔들림 방지) */
+}
+
+/* ===== 링크 전역 스타일 ===== */
+a,
+a:link,
+a:visited,
+a:hover,
+a:active {
+  color: inherit;
+  /* 링크 색을 부모 요소의 글자색을 그대로 상속받게 함 (파란색 방지) */
+  text-decoration: none;
+  /* 기본 밑줄 제거 */
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  color: #fff;
+  width: 100%;
+  /* 화면 가로 전체 너비 */
+  padding: 14px 40px;
+  /* 위아래 14px, 좌우 40px 여백 (메뉴와 화면 끝 사이 간격) */
+  position: fixed;
+  top: 0;
+  left: 0;
+  /* 스크롤해도 항상 화면 상단(0,0)에 붙어 있음 */
+  background: rgba(0, 0, 0, 1);
+  backdrop-filter: blur(10px);
+  /* 뒤에 있는 배경(비디오)을 10px 정도 블러 처리 (유리창 느낌) */
+  display: flex;
+  align-items: center;
+  /* flex 레이아웃 + 수직 가운데 정렬 */
+  gap: 40px;
+  /* 로고와 메뉴 사이 간격 40px */
+  font-size: 18px;
+  /* 메뉴 기본 글자 크기 18px */
+  font-weight: 600;
+  /* 글자 약간 두껍게(600) */
+  z-index: 3;
+  /* 화면 위쪽 레이어, 비디오(z=0)와 다른 요소들보다 위에 오도록 */
+}
+
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* 로고와 텍스트를 가로로 나란히, 사이 간격 10px */
+  margin-top: 6px;
+  /* 위로 6px 내려서 수직 위치 살짝 조정 */
+}
+
+.logo-title img {
+  width: 46px;
+  height: auto;
+  /* 로고 너비를 46px로 고정, 비율 유지하면서 높이는 자동 */
+}
+
+.site-name {
+  font-style: italic;
+  /* 이탤릭(기울임) */
+  font-size: 30px;
+  /* 사이트 이름 글자 크기 30px */
+  letter-spacing: 1.6px;
+  /* 글자 사이 간격 1.6px 벌리기 (로고 느낌 강화) */
+}
+
+/* 메뉴 영역(오른쪽 정렬) */
+.nav-menu {
+  display: flex;
+  /* 메뉴 항목들을 가로로 나열 */
+  margin-left: auto;
+  /* 왼쪽 여백을 자동으로 밀어서 우측 정렬 효과 */
+  gap: 24px;
+  /* 각 메뉴 간 간격 24px */
+  align-items: center;
+  /* 세로 중앙 정렬 */
+}
+
+/* ===== 1차 메뉴 ===== */
+.nav-menu .nav-item {
+  position: relative;
+  /* 자식인 .sub-menu(드롭다운)가 이 요소 기준으로 위치하도록 함 */
+  display: inline-block;
+  /* 인라인처럼 흐르면서도 width/height 지정 가능한 블록 */
+}
+
+.nav-menu .nav-item>a {
+  cursor: pointer;
+  /* 마우스 올렸을 때 손가락 모양 표시 (클릭 가능 강조) */
+  padding: 6px 8px;
+  /* 메뉴 텍스트 주변 여백: 위아래 6px, 좌우 8px */
+  display: inline-block;
+  /* 패딩이 적용되게 인라인블록으로 변경 */
+  font-weight: 700;
+  /* 글자 굵게(700) */
+  -webkit-tap-highlight-color: transparent;
+  /* 모바일에서 탭했을 때 파란 하이라이트 제거 */
+}
+
+.nav-menu .nav-item>a:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.08);
+  /* 키보드 포커스 시 2px 얇은 테두리 */
+  border-radius: 4px;
+  /* 그 테두리 모서리를 4px 둥글게 */
+}
+
+/* ===== 서브메뉴(드롭다운) ===== */
+.nav-menu .sub-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  /* 부모(nav-item) 아래(100%)에서 10px 더 띄워서 배치 */
+  left: 0;
+  /* 부모의 왼쪽 기준으로 맞춤 */
+  min-width: 180px;
+  /* 최소 가로 너비 180px (너무 좁아지는 것 방지) */
+  background: rgba(0, 0, 0, 0.9);
+  /* 거의 불투명한 검정 배경 */
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  /* 아주 연한 흰색 테두리 1px */
+  border-radius: 8px;
+  /* 메뉴 박스 모서리를 8px 둥글게 */
+  padding: 8px;
+  /* 안쪽 전체 여백 8px */
+  display: none;
+  /* 기본은 숨김(hover/focus 시에만 보이게) */
+  flex-direction: column;
+  /* 내부 메뉴들을 세로 방향으로 배치 */
+  gap: 6px;
+  /* 각 서브 메뉴 항목 사이 간격 6px */
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  /* 아래로 그림자 12~30px 정도, 떠 있는 느낌 */
+  z-index: 60;
+  /* 다른 요소 위에 뜨도록 높은 레이어 값 */
+}
+
+.nav-menu .sub-menu a {
+  padding: 8px 12px;
+  /* 서브 메뉴 하나의 내부 여백: 위아래 8px, 좌우 12px */
+  border-radius: 6px;
+  /* 각 항목 모서리 6px 둥글게(hover 배경도 같이 둥글게) */
+  font-size: 15px;
+  /* 서브 메뉴 글자 크기 15px (메인메뉴보다 조금 작게) */
+}
+
+.nav-menu .sub-menu a:hover,
+.nav-menu .sub-menu a:focus {
+  background: rgba(255, 255, 255, 0.03);
+  /* 살짝 밝은 배경으로 hover 표시 */
+  color: var(--f1);
+  /* F1 포인트 컬러로 글자색 변경 */
+}
+
+/* 호버하거나 포커스하면 서브메뉴 표시 */
+.nav-menu .nav-item:hover>.sub-menu,
+.nav-menu .nav-item:focus-within>.sub-menu {
+  display: flex;
+  /* flex 컬럼 레이아웃으로 표시 (위에서 flex-direction:column 지정) */
+}
+
+/* 클릭 가능하도록 활성화 */
+.gnb-link,
+.nav-menu .sub-menu a,
+.navbar a {
+  pointer-events: auto;
+  /* 혹시 상위에서 pointer-events:none을 쓴 경우에도 이 요소는 클릭 가능하게 */
+}
+
+/* ===== ALL MENU(전체메뉴 버튼) ===== */
+.dropdown {
+  position: relative;
+  /* 내부의 .dropdown-menu 위치 기준이 됨 */
+}
+
+/* 드롭다운 버튼 */
+#dropdownBtn {
+  cursor: pointer;
+  /* 마우스 올렸을 때 손가락 모양 */
+  user-select: none;
+  /* 텍스트 드래그 선택 못하게 막음 */
+  padding: 6px 8px;
+  /* 버튼 주변 여백 */
+  font-weight: 700;
+  /* 글자 굵게 */
+  font-size: 18px;
+  /* 글자 크기 18px */
+  -webkit-tap-highlight-color: transparent;
+  /* 모바일 탭 하이라이트 제거 */
+}
+
+#dropdownBtn:hover,
+.dropdown:hover #dropdownBtn {
+  color: var(--f1);
+  /* 버튼이나 영역에 hover 시 F1 빨강으로 강조 */
+}
+
+/* 전체 메뉴 박스 */
+.dropdown-menu {
+  display: none;
+  /* 기본은 숨김 (active 클래스나 hover로 보이게) */
+  position: absolute;
+  top: 36px;
+  right: 0;
+  /* 드롭다운 버튼 기준 아래로 36px, 오른쪽 정렬 */
+  background: rgba(0, 0, 0, 1);
+  padding: 24px 32px;
+  /* 안쪽 여백: 위아래 24px, 좌우 32px */
+  border-radius: 12px;
+  /* 모서리 둥글게 12px */
+  min-width: 450px;
+  /* 최소 가로 너비 450px (2열 메뉴들을 안정적으로 보여주기 위함) */
+  grid-template-columns: 1fr 1fr;
+  /* CSS Grid 사용: 1:1 비율의 2열 구조 */
+  gap: 12px;
+  /* 각 그리드 아이템 사이 간격 12px */
+  z-index: 60;
+  /* 다른 요소 위에 뜨게 높은 레이어 값 */
+}
+
+/* active 클래스 주면 고정 오픈 */
+.dropdown-menu.active {
+  display: grid;
+  /* JavaScript 등으로 .active 붙이면 항상 grid 레이아웃으로 보이게 */
+}
+
+/* hover로도 열림 */
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+  display: grid;
+  /* 마우스를 올리거나 키보드 포커스가 안에 들어오면 메뉴 펼쳐짐 */
+}
+
+/* 전체메뉴 내부 링크 */
+.dropdown-menu a {
+  padding: 6px 8px;
+  /* 각 링크 내부 여백 */
+  border-radius: 6px;
+  /* 모서리 둥글게 6px */
+  transition: 0.2s;
+  /* 색/배경/테두리 변화가 0.2초 동안 부드럽게 */
+}
+
+.dropdown-menu a:hover {
+  color: var(--f1);
+  /* hover 시 글자색을 F1 빨강으로 변경 */
+  background: #000;
+  /* 배경을 완전 검정으로 */
+  border: 2px solid #000;
+  /* 테두리도 검정 (배경과 자연스럽게) */
+}
+
+/* 전체메뉴 제목 */
+.menu-title {
+  grid-column: span 2;
+  /* 2열을 모두 가로질러 한 줄 전체 차지 */
+  font-size: 22px;
+  /* 제목 글자 크기 22px */
+  font-weight: 900;
+  /* 아주 두껍게(900) */
+  margin: 4px 0 8px;
+  /* 위 4px, 아래 8px, 좌우 0 여백 */
+  opacity: 0.85;
+  /* 살짝 투명하게(0.85) 해서 너무 튀지 않게 */
+}
+
+/* ===== 메인 컨텐츠 영역 ===== */
+.wrap {
+  position: relative;
+  /* 이 안에서 자식 absolute 요소를 배치할 수 있게 기준점 */
+  z-index: 2;
+  /* 비디오(z=0)보다는 위, 네비게이션(z=3)보다는 아래 쯤 */
+  padding-top: 120px;
+  /* 위쪽에 120px 여백을 줘서 fixed navbar와 겹치지 않게 함 */
+  padding-bottom: 80px;
+  /* 아래쪽 공간 80px 확보 (푸터나 여백용) */
+  text-align: center;
+  /* 안에 있는 텍스트 기본 가운데 정렬 */
+  max-width: 1200px;
+  /* 내용 최대 너비를 1200px로 제한 (너무 넓어지는 것 방지) */
+  margin: 0 auto;
+  /* 좌우 margin을 auto로 해서 화면 가운데 정렬 */
+}
+
+h1 {
+  font-size: 68px;
+  /* 메인 타이틀 글자 크기 크게(68px) */
+  margin-bottom: 8px;
+  /* 아래쪽에 8px 간격을 줘서 다음 요소와 붙지 않게 */
+}
+
+.lead {
+  font-size: 20px;
+  /* 리드 문장(부제) 크기 20px */
+  margin-bottom: 18px;
+  /* 아래쪽에 18px 여백 (다음 요소와 적당히 띄우기) */
+}
+
+/* ===== 대각 박스 (F1 / WEC 반반 영역) ===== */
+.diag-box {
+  width: 100%;
+  /* 부모(보통 .wrap)의 가로를 100% 사용 */
+  height: 460px;
+  /* 고정 높이 460px (대각형 영역가 이 높이 유지) */
+  margin-top: 40px;
+  /* 위쪽에 40px 여백 (본문 타이틀과 간격) */
+  position: relative;
+  /* 내부 .side(absolute)의 기준이 되는 컨테이너 */
+  overflow: hidden;
+  /* clip-path로 잘라낸 부분 밖의 내용은 보이지 않게 숨김 */
+}
+
+.side {
+  position: absolute;
+  /* 부모(.diag-box)를 기준으로 겹쳐서 배치 */
+  top: 0;
+  /* 위쪽 0 지점부터 시작 */
+  width: 100%;
+  /* 가로 전체를 차지 */
+  height: 100%;
+  /* 세로 전체를 차지 (460px) */
+  display: flex;
+  justify-content: center;
+  /* 내부 콘텐츠를 가로 중앙 정렬 */
+  align-items: center;
+  /* 내부 콘텐츠를 세로 중앙 정렬 */
+  border: 2px solid transparent;
+  /* 기본 테두리는 2px 투명(hover 시 테두리 효과용 베이스) */
+  transition: 0.25s;
+  /* hover 시 border/transform 등이 0.25초 동안 부드럽게 변화 */
+  cursor: pointer;
+  /* 마우스 올리면 손가락 커서 (클릭 유도) */
+}
+
+/* Hover 테두리 */
+.f1:hover {
+  border-right: 6px solid #000;
+  /* F1 영역에 마우스 올리면 오른쪽 테두리를 6px 검정으로 강조 */
+}
+
+.wec:hover {
+  border-left: 6px solid #000;
+  /* WEC 영역에 마우스 올리면 왼쪽 테두리를 6px 검정으로 강조 */
+}
+
+/* F1 대각형 */
+.f1 {
+  background: rgba(225, 6, 0, 0.55);
+  /* F1 붉은색에 0.55 투명도 */
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+  /* clip-path: 이 요소를 다각형 모양으로 잘라냄
+     (0 0)        = 왼쪽 위
+     (0 100%)     = 왼쪽 아래
+     (100% 100%)  = 오른쪽 아래
+     => 왼쪽 아래에서 오른쪽 아래로 올라가는 삼각형 모양(왼쪽 아래 삼각형) */
+}
+
+/* WEC 대각형 */
+.wec {
+  background: rgba(10, 108, 255, 0.55);
+  /* WEC 파란색에 0.55 투명도 */
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  /* (0 0)        = 왼쪽 위
+     (100% 0)     = 오른쪽 위
+     (100% 100%)  = 오른쪽 아래
+     => 오른쪽 위에서 아래로 내려가는 삼각형(오른쪽 위 삼각형) */
+}
+
+/* 텍스트 위치 */
+.f1 .meta {
+  position: absolute;
+  /* F1 영역 안에서 절대 위치 지정 */
+  bottom: 32px;
+  left: 32px;
+  /* 아래쪽에서 32px 위, 왼쪽에서 32px 오른쪽 위치 */
+  text-align: left;
+  /* 텍스트를 왼쪽 정렬 */
+  z-index: 2;
+  /* F1 배경보다 위에 텍스트가 오도록 */
+}
+
+.wec .meta {
+  position: absolute;
+  /* WEC 영역 안에서 절대 위치 지정 */
+  top: 32px;
+  right: 32px;
+  /* 위에서 32px, 오른쪽에서 32px 떨어진 위치 */
+  text-align: right;
+  /* 텍스트를 오른쪽 정렬 */
+  z-index: 2;
+}
+
+.meta h3 {
+  font-size: 48px;
+  /* 시리즈 이름 등 큰 타이틀 48px */
+  color: #fff;
+  /* 흰색 */
+  margin-bottom: 4px;
+  /* 밑에 설명 문장과 4px 간격 */
+}
+
+.meta p {
+  font-size: 22px;
+  /* 설명 문장 글자 크기 22px */
+  color: #fff;
+  /* 흰색 */
+  max-width: 330px;
+  /* 설명 문장 최대 너비 330px (너무 길게 가로로 뻗지 않게) */
+}
+
+/* ===== 시리즈 ====== */
+/* series 전체 hover 감지용 */
+.series-hover {
+  position: relative;
+  /* .series-preview의 위치 기준이 되는 컨테이너 */
+}
+
+/* 시리즈 제목을 위로 분리 */
+.series-title {
+  margin-left: 0;
+  margin-bottom: 15px;
+  /* 아래 카드와 여백 */
+  font-size: 2rem;
+  display: block;
+  text-align: center;
+  /* 제목을 가운데 정렬 (원하면 left로 변경 가능) */
+}
+
+/* 시리즈 미리보기 UI */
+.series-preview {
+  position: fixed;
+  top: calc(var(--gnb-height, 60px));  /* GNB 높이만큼 아래 */
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 100vw;
+  background: rgba(0,0,0,1);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 30px;
+  padding: 40px 0;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 999;
+}
+
+/* 호버 또는 포커스 상태에서 등장 */
+.series-hover:hover .series-preview,
+.series-hover:focus-within .series-preview {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* 미리보기 영역 위에 마우스를 올려도 유지 */
+.series-preview:hover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.series-card-wrapper {
+  display: flex;
+  gap: 45px;
+  justify-content: center;
+}
+
+/* 개별 시리즈 카드 */
+.series-card {
+  position: relative;
+  width: 500px;
+  height: 310px;
+  display: flex;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 카드 이미지 */
+.series-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(80%);
+  transition: 0.3s ease;
+}
+
+/* 카드 호버 효과 */
+.series-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.series-card:hover img {
+  filter: brightness(110%);
+}
+
+/* 카드 안 텍스트 오버레이 */
+.series-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: #fff;
+  text-align: left;
+}
+
+.series-info h3{
+  font-size: 1.5rem;
+  opacity: 0.9;
+}
+
+.series-info p {
+  font-size: 1.5rem;
+  opacity: 0.9;
+}
+
+/*=============== 클래스 ==============*/
+.all-link {
+  text-decoration: none;
+  /* 미리보기 전체를 링크처럼 쓸 경우 밑줄 제거 */
+}
+
+/* class 전체 hover 감지용 */
+.class-hover {
+  position: relative;
+  /* .series-preview의 위치 기준이 되는 컨테이너 */
+}
+
+/* 시리즈 제목을 위로 분리 */
+.class-title {
+  margin-left: 0;
+  margin-bottom: 15px;
+  /* 아래 카드와 여백 */
+  font-size: 2rem;
+  display: block;
+  text-align: center;
+  /* 제목을 가운데 정렬 (원하면 left로 변경 가능) */
+}
+
+/* 시리즈 미리보기 UI — 여기만 수정됨 */
+.class-preview {
+  position: fixed;
+  top: calc(var(--gnb-height, 60px));
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 100vw;
+  background: rgba(0,0,0,1);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 30px;
+  padding: 40px 0;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 999;
+}
+
+
+.class-hover:hover > .class-preview {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+
+.class-card-wrapper {
+  display: flex;
+  gap: 45px;
+  justify-content: center;
+}
+
+/* 개별 클래스 카드 */
+.class-card {
+  position: relative;
+  width: 420px;
+  height: 270px;
+  display: flex;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 카드 이미지 */
+.class-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(80%);
+  transition: 0.3s ease;
+}
+
+/* 카드 호버 효과 */
+.class-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.class-card:hover img {
+  filter: brightness(110%);
+}
+
+/* 카드 안 텍스트 오버레이 */
+.class-info {
+  position: absolute;
+  /* 카드 안에서 절대 위치 */
+  bottom: 0;
+  /* 아래쪽에 붙여서 배치 */
+  left: 0;
+  /* 왼쪽에 붙여서 배치 */
+  width: 100%;
+  /* 카드 가로 전체를 덮음 */
+  padding: 12px;
+  /* 텍스트 주변 여백 12px */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  /* 아래쪽은 진한 검정(0.8), 위로 올라갈수록 투명해지는 그라디언트 -> 하단 텍스트 강조 */
+  color: #fff;
+  /* 텍스트 색 흰색 */
+  text-align: left;
+  /* 왼쪽 정렬 */
+}
+
+.class-info p {
+  font-size: 1.5rem;
+  /* 카드 설명 글자 조금 작게 */
+  opacity: 0.9;
+  /* 완전 흰색보다 살짝 투명하게 해서 부드럽게 보이도록 */
+}
+
+/* 카드 내부 링크 클릭용 — hover 효과와 분리 */
+.class-info .card-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: #fff;
+  text-decoration: underline;
+  font-weight: 600;
+  z-index: 2;
+  position: relative;
+}
+
+
+/* ===== Footer 전체 ===== */
+.footer {
+  background: #000;
+  color: #ccc;
+  padding: 40px 0;
+  font-size: 15px;
+  border-top: 1px solid #222;
+}
+
+/* ===== 메인 컨테이너 ===== */
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 30px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+/* ===== 공통 섹션 ===== */
+.footer-section h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 8px;
+}
+
+.footer-section a {
+  text-decoration: none;
+  color: #ccc;
+  transition: 0.2s;
+}
+
+.footer-section a:hover {
+  color: #fff;
+}
+
+/* ===== 로고 ===== */
+.footer-logo {
+  width: 200px;;
+}
+
+.footer-section.about p {
+  margin-top: 10px;
+  color: #aaa;
+  line-height: 1.5;
+}
+
+/* ===== 주의 문구 ===== */
+.footer-notice {
+  max-width: 1400px;
+  margin: 40px auto 0 auto;
+  padding: 20px 30px;
+  font-size: 14px;
+  color: #bbb;
+  text-align: center;
+  line-height: 1.6;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+  background: #0a0a0a;
+}
+
+/* ===== 저작권 ===== */
+.footer-bottom {
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #777;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 900px) {
+  .nav-menu {
+    gap: 20px;  /* 갭 줄이기 */
+  }
+  
+  .navbar {
+    padding: 14px 20px;  /* 패딩 줄이기 */
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-menu {
+    gap: 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-logo {
+    margin: 0 auto 20px;
+  }
+}

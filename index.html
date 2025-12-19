@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MotorSports101</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- ===========================
+        네비게이션 전체
+  ============================ -->
+  <nav class="navbar">
+
+    <!-- 좌측 로고 -->
+    <div class="logo-title">
+      <img src="img/logow.png" alt="logo">
+      <span class="site-name">MotorSports 101</span>
+    </div>
+
+    <!-- 오른쪽 메뉴 -->
+    <div class="nav-menu">
+
+      <!-- 모터스포츠 -->
+      <div class="nav-item">
+        <a class="gnb-link" href="#">모터스포츠</a>
+        <div class="sub-menu">
+          <a href="motorsports/definition.html">정의</a>
+          <a href="motorsports/history.html">역사</a>
+        </div>
+      </div>
+
+      <!-- 시리즈 -->
+      <div class="nav-item series-hover">
+        <a class="gnb-link" href="#">시리즈</a>
+
+        <div class="series-preview">
+          <h2 class="series-title">시리즈</h2>
+          <div class="series-card-wrapper">
+
+            <div class="series-card">
+              <a href="F1/F1_Home.html">
+              <img src="img/f1series.jpg" alt="F1">
+              <div class="series-info">
+                <h3>F1</h3>
+                <p>Formula 1</p>
+              </div>
+              </a>
+            </div>
+
+            <div class="series-card">
+              <a href="WEC/WEC_Home.html">
+              <img src="img/wecimg.jpg" alt="WEC">
+              <div class="series-info">
+                <h3>WEC</h3>
+                <p>World Endurance Championship</p>
+              </div>
+              </a>
+            </div>
+          
+
+          </div>
+
+        </div>  
+      </div>
+
+      <!-- 서킷 -->
+      <div class="nav-item">
+        <a class="gnb-link" href="#">서킷</a>
+        <div class="sub-menu">
+          <a href="../Homepage/circuit/jpcircuit.html">일본</a>
+          <a href="../Homepage/circuit/usacircuit.html">미국</a>
+          <a href="../Homepage/circuit/auscircuit.html">호주</a>
+        </div>
+      </div>
+
+      <!-- 클래스 -->
+      <div class="nav-item class-hover">
+        <a class="gnb-link" href="#">클래스</a>
+
+        <div class="class-preview">
+          <h2 class="class-title">클래스</h2>
+          <div class="class-card-wrapper">
+
+            <a href="../Homepage/class/f1class.html" class="class-card all-link">
+              <img src="img/f1model.jpg" alt="Formula 1">
+              <div class="class-info">
+                <p>Formula 1 Class</p>
+              </div>
+            </a>
+
+            <a href="../Homepage/class/hyperclass.html" class="class-card all-link">
+              <img src="img/hypermodel.jpg" alt="Hyper">
+              <div class="class-info">
+                <p>Hypercar Class</p>
+              </div>
+            </a>
+
+            <a href="../Homepage/class/lmgt3class.html" class="class-card all-link">
+              <img src="img/lmgt3model.jpg" alt="LMGT3">
+              <div class="class-info">
+                <p>LMGT3 Class</p>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ALL MENU -->
+      <div class="dropdown" id="dropdownAll">
+        <a id="dropdownBtn" tabindex="0" aria-haspopup="true" aria-expanded="false">ALL MENU</a>
+
+        <div class="dropdown-menu" id="dropdownMenu">
+          <div class="menu-title">모터스포츠</div>
+          <a href="#">정의</a><a href="#">역사</a>
+
+          <div class="menu-title">시리즈</div>
+          <a href="F1/F1_Home.html">F1</a>
+          <a href="WEC/WEC_Home.html">WEC</a>
+
+          <div class="menu-title">서킷</div>
+          <a href="../Homepage/circuit/jpcircuit.html">일본</a>
+          <a href="../Homepage/circuit/usacircuit.html">미국</a>
+          <a href="../Homepage/circuit/auscircuit.html">호주</a>
+
+          <div class="menu-title">클래스</div>
+          <a href="../Homepage/class/f1class.html">포뮬러</a>
+          <a href="../Homepage/class/hyperclass.html">하이퍼카</a>
+          <a href="../Homepage/class/lmgt3class.html">LMGT3</a>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ===========================
+        메인 콘텐츠
+  ============================ -->
+  <div class="wrap">
+    <h1>MotorSports</h1>
+    <p class="lead">전 세계를 무대로 펼쳐지는 모터스포츠!</p>
+    <p>전문적인 기술, 전략적인 승부, 그리고 한계에 도전하는 레이싱의 세계를 만나보세요.</p>
+
+    <section class="diag-box">
+      <a class="side f1" href="F1/F1_Home.html">
+        <div class="meta">
+          <h3>F1</h3>
+          <p>스피드와 기술의 집약체</p>
+          <p>세계 최고 모터스포츠의 정점</p>
+        </div>
+      </a>
+
+      <a class="side wec" href="WEC/WEC_Home.html">
+        <div class="meta">
+          <h3>WEC</h3>
+          <p>한계를 뛰어넘는</p>
+          <p>극한의 내구레이스</p>
+        </div>
+      </a>
+    </section>
+  </div>
+
+  <!-- ===========================
+        스크립트
+  ============================ -->
+  <script>
+    const btn = document.getElementById("dropdownBtn");
+    const menu = document.getElementById("dropdownMenu");
+
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      menu.classList.toggle("active");
+      btn.setAttribute("aria-expanded", menu.classList.contains("active"));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.remove("active");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  </script>
+
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- 로고 & 소개 -->
+    <div class="footer-section about">
+      <img src="img/logow.png" alt="Motorsports101 Logo" class="footer-logo">
+    </div>
+
+    <!-- 카테고리 -->
+    <div class="footer-section links">
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="F1/F1_Home.html">F1</a></li>
+        <li><a href="WEC/WEC_Home.html">WEC</a></li>
+    </div>
+
+    <!-- 지원 메뉴 -->
+    <div class="footer-section support">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="../hompage/contectus.html">문의하기</a></li>
+        <li><a href="../hompage/repobug.html">버그 제보</a></li>
+    </div>
+
+    <!-- SNS -->
+    <div class="footer-section social">
+      <h3>Follow Us</h3>
+      <ul>
+        <li><a href="https://www.instagram.com/wook2._.05/">Instagram</a></li>
+        <li><a href="https://github.com/Rukadayo">GitHub</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ===== 주의 문구 ===== -->
+  <div class="footer-notice">
+    본 사이트는 F1, WEC 공식 조직과 무관한 비공식 팬 사이트입니다.<br>
+    모든 로고 및 이미지의 권리는 원저작자에게 있으며 상업적 목적이 없습니다.<br>
+    *본 사이트는 목원대학교 교양수업의 일환으로 제작되었습니다. 2025년 12월 31일까지 한시적으로 운영됩니다.*
+  </div>
+
+  <!-- 저작권 -->
+  <div class="footer-bottom">
+    © 2025 Motorsports101. All Rights Reserved.
+  </div>
+
+</footer>
+
+</body>
+</html>

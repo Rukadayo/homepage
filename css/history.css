@@ -1,0 +1,196 @@
+/* ===== NAVBAR ===== */
+.logo-title,
+.logo-title:link,
+.logo-title:visited,
+.logo-title:hover,
+.logo-title:active {
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar {
+  color: #fff;
+  width: 100%;
+  padding: 14px 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 1);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  font-size: 18px;
+  font-weight: 600;
+  z-index: 10;
+  height: var(--navbar-height);
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-top: var(--navbar-height);
+  background: #fff;
+  color: #fff;
+  font-family: "Pretendard", sans-serif;
+}
+
+/* 로고 */
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-title img {
+  width: 46px;
+}
+
+.site-name {
+  font-size: 30px;
+  font-style: italic;
+  letter-spacing: 1.6px;
+}
+
+/* ===== HERO ===== */
+.ms-hero {
+  width: 100%;
+  height: 780px;
+  background: url("../img/motorsports_bg.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ms-hero-inner {
+  text-align: center;
+  color: #000;
+  backdrop-filter: blur(2px);
+  padding: 25px 45px;
+  border-radius: 12px;
+}
+
+.ms-hero h1 {
+  font-size: 60px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.ms-hero p {
+  font-size: 20px;
+  opacity: 0.85;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+  width: 100%;
+  padding: 100px 0;
+  background: #000;
+}
+
+/* 공통 블록 */
+.timeline-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 48px 12%;
+  margin-bottom: 40px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* ===== 텍스트 가운데 정렬 ===== */
+.timeline-block {
+  justify-content: center;     /* 블록 내부 전체 중심 */
+  text-align: center;
+}
+
+.timeline-block h2,
+.timeline-block p {
+  width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 모바일 */
+@media (max-width: 900px) {
+  .timeline-block h2,
+  .timeline-block p {
+    width: 100%;
+  }
+}
+
+
+/* 🔥 배경 그라데이션 (번갈아 적용) */
+.timeline-block:nth-child(odd) {
+  background: linear-gradient(
+    135deg,
+    rgba(25,25,25,0.95),
+    rgba(45,0,0,0.85)
+  );
+}
+
+.timeline-block:nth-child(even) {
+  background: linear-gradient(
+    135deg,
+    rgba(20,20,20,0.95),
+    rgba(0,30,50,0.85)
+  );
+}
+
+/* ===== 텍스트 영역 ===== */
+.timeline-block h2,
+.timeline-block p {
+  width: 50%;
+}
+
+.timeline-block h2 {
+  font-size: 34px;
+  border-left: 6px solid #e10600;
+  padding-left: 14px;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.timeline-block p {
+  font-size: 17px;
+  line-height: 1.7;
+  opacity: 0.88;
+}
+
+/* ===== 이미지 (오른쪽 고정 + 크기 통일 핵심) ===== */
+.timeline-block img {
+  width: 420px;       /* 가로 고정 */
+  height: 260px;      /* 세로 고정 */
+  object-fit: cover;
+  border-radius: 14px;
+  flex-shrink: 0;     /* 텍스트에 밀리지 않게 */
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 900px) {
+  .timeline-block {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .timeline-block h2,
+  .timeline-block p {
+    width: 100%;
+  }
+
+  .timeline-block img {
+    width: 100%;
+    height: 240px;
+  }
+
+  .ms-hero h1 {
+    font-size: 42px;
+  }
+
+  :root {
+    --navbar-height: 84px;
+  }
+}

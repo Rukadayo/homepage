@@ -1,0 +1,139 @@
+/* ===== NAVBAR ===== */
+.logo-title,
+.logo-title:link,
+.logo-title:visited,
+.logo-title:hover,
+.logo-title:active {
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar {
+  color: #fff;
+  width: 100%;
+  padding: 14px 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #00000094;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  font-size: 18px;
+  font-weight: 600;
+  z-index: 3;
+}
+
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.logo-title img {
+  width: 46px;
+  height: auto;
+}
+
+.site-name {
+    color: #000;
+  font-style: italic;
+  font-size: 30px;
+  letter-spacing: 1.6px;
+}
+
+/* ===== CONTACT ===== */
+.contact-container {
+  display: flex;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+.contact-box {
+  width: 100%;
+  max-width: 800px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 40px;
+  border-radius: 14px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+  margin-top: 100px;
+}
+
+.contact-box h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  border-left: 6px solid #e10600;
+  padding-left: 14px;
+}
+
+.contact-desc {
+  font-size: 14px;
+  color: #111;
+  margin-bottom: 30px;
+}
+
+/* ===== FORM ===== */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 14px;
+  color: #000;
+}
+
+.form-group input,
+.form-group textarea {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  padding: 12px 14px;
+  color: #000;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== BUTTON ===== */
+.submit-btn {
+  margin-top: 10px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #e10600, #ff3b3b);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(225, 6, 0, 0.4);
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 600px) {
+  .contact-box {
+    padding: 30px 22px;
+  }
+
+  .contact-box h1 {
+    font-size: 26px;
+  }
+}

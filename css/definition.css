@@ -1,0 +1,170 @@
+/* ===== NAVBAR ===== */
+/* 로고 링크 스타일 제거 */
+.logo-title,
+.logo-title:link,
+.logo-title:visited,
+.logo-title:hover,
+.logo-title:active {
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar {
+  color: #fff;
+  width: 100%;
+  padding: 14px 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 1);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  font-size: 18px;
+  font-weight: 600;
+  z-index: 3;
+}
+
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.logo-title img {
+  width: 46px;
+  height: auto;
+}
+
+.site-name {
+  font-style: italic;
+  font-size: 30px;
+  letter-spacing: 1.6px;
+}
+
+.nav-menu {
+  display: flex;
+  margin-left: auto;
+  gap: 24px;
+  align-items: center;
+}
+
+/* ===== HERO ===== */
+.ms-hero {
+  width: 100%;
+  height: 780px;
+  background: url("../img/motorsports_bg.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 90px;
+}
+
+.ms-hero-inner {
+  text-align: center;
+  color: #000;
+  backdrop-filter: blur(2px);
+  padding: 25px 45px;
+  border-radius: 12px;
+}
+
+.ms-hero h1 {
+  font-size: 60px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.ms-hero p {
+  font-size: 20px;
+  opacity: 0.9;
+}
+
+/* ===== 공통 section ===== */
+.ms-section {
+  padding: 80px 12%;
+  background: #000;
+  color: #fff;
+  border-bottom: 1px solid #111;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+/* 좌/우 번갈아 정렬 */
+.ms-section.left {
+  flex-direction: row;
+}
+
+.ms-section.right {
+  flex-direction: row-reverse;
+}
+
+#concept { background: #0A1A2F; }
+#rules { background: #123A63; }
+#technology { background: #1E5A78; }
+#human { background: #2E4553; }
+#culture { background: #1C1F26; }
+
+.ms-section {
+  color: #fff;
+}
+
+/* 제목 */
+.ms-section h2 {
+  font-size: 32px;
+  margin-bottom: 18px;
+  border-left: 6px solid #e10600;
+  padding-left: 12px;
+}
+
+/* 오른쪽 정렬일 때 h2 스타일 반전 */
+.ms-section.right h2 {
+  text-align: right;
+  border-left: none;
+  border-right: 6px solid #e10600;
+  padding-left: 0;
+  padding-right: 12px;
+}
+
+/* 이미지 */
+.ms-section img {
+  width: 45%;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+/* 텍스트 영역 */
+.ms-text {
+  max-width: 900px;
+}
+
+.ms-text p {
+  font-size: 18px;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 900px) {
+  .ms-section {
+    flex-direction: column !important;
+    text-align: left !important;
+  }
+
+  .ms-section img {
+    width: 100%;
+  }
+
+  /* 모바일에서는 항상 왼쪽 스타일 */
+  .ms-section.right h2 {
+    border-left: 6px solid #e10600;
+    border-right: none;
+    padding-left: 12px;
+    padding-right: 0;
+  }
+}

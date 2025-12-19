@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>버그 제보 | Report Bug</title>
+  <link rel="stylesheet" href="../Homepage/css/repobug.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="../Homepage/index.html" class="logo-title">
+      <img src="../Homepage/img/logob.png" alt="logo">
+      <span class="site-name">MotorSports 101</span>
+    </a>
+  </nav>
+
+  <!-- ===== BUG REPORT ===== -->
+  <main class="contact-container">
+    <section class="contact-box">
+
+      <h1>버그 제보</h1>
+      <p class="contact-desc">
+        발생한 문제를 순서대로 선택해 주세요.<br>
+        드롭다운 선택은 버그 분류에 큰 도움이 됩니다.
+      </p>
+
+      <form class="contact-form">
+
+        <!-- 발생 위치 -->
+        <div class="form-group">
+          <label class="group-title" for="location">문제가 발생한 위치</label>
+          <select id="location">
+            <option value="">선택하세요</option>
+            <option>메인 페이지</option>
+            <option>F1 페이지</option>
+            <option>WEC 페이지</option>
+            <option>기타 페이지</option>
+          </select>
+        </div>
+
+        <!-- 문제 유형 -->
+        <div class="form-group">
+          <label class="group-title" for="type">문제 유형</label>
+          <select id="type">
+            <option value="">선택하세요</option>
+            <option>UI / 디자인 깨짐</option>
+            <option>버튼·링크 작동 안 함</option>
+            <option>페이지 로딩 오류</option>
+            <option>콘솔 에러 발생</option>
+            <option>모바일 / 반응형 문제</option>
+            <option>기타</option>
+          </select>
+        </div>
+
+        <!-- 심각도 -->
+        <div class="form-group">
+          <label class="group-title" for="level">문제 심각도</label>
+          <select id="level">
+            <option value="">선택하세요</option>
+            <option>경미 (불편함)</option>
+            <option>보통 (기능 영향)</option>
+            <option>치명적 (이용 불가)</option>
+          </select>
+        </div>
+
+        <!-- 상세 설명 -->
+        <div class="form-group">
+          <label class="group-title" for="desc">상세 설명</label>
+          <textarea id="desc" rows="6"
+            placeholder="무슨 상황에서, 어떤 문제가 발생했는지 구체적으로 적어주세요."></textarea>
+        </div>
+
+        <!-- 환경 -->
+        <div class="form-group">
+          <label class="group-title" for="env">사용 환경</label>
+          <input type="text" id="env" placeholder="예) Windows 11 / Chrome">
+        </div>
+
+        <button type="submit" class="submit-btn">버그 제보하기</button>
+
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>
